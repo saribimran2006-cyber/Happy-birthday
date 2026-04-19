@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Eman — A Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#faf6f0;
+  --dark:#1a1410;
+  --gold:#b5956a;
+  --blush:#e8c4b0;
+  --muted:#8a7060;
+  --text:#2c2018;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* ── PETALS ── */
+#petal-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.petal{position:absolute;top:-40px;width:8px;height:6px;border-radius:50% 50% 50% 0;background:rgba(229,182,156,0.4);animation:fallPetal linear infinite;}
+@keyframes fallPetal{0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:.8}100%{transform:translateY(110vh) rotate(540deg) translateX(60px);opacity:0}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:4rem 2rem 220px;background:linear-gradient(160deg,#fdf8f3 0%,#f5ebe0 50%,#ede0d4 100%);overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(181,149,106,.08),transparent);}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:riseUp 1s ease .2s forwards;}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,18vw,11rem);font-weight:300;font-style:italic;color:var(--dark);line-height:.9;letter-spacing:-.02em;opacity:0;animation:riseUp 1.2s ease .4s forwards;}
+.hero-name span{color:var(--gold);}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,3vw,1.5rem);font-style:italic;color:var(--muted);margin-top:1.2rem;opacity:0;animation:riseUp 1.2s ease .7s forwards;}
+.scroll-hint{position:absolute;bottom:230px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:riseUp 1s ease 1.2s forwards;}
+.scroll-hint span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:lineGrow 2s ease 1.5s infinite;}
+@keyframes lineGrow{0%,100%{height:40px;opacity:.6}50%{height:60px;opacity:1}}
+@keyframes riseUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* PHOTO STRIP AT HERO BOTTOM */
+.photo-strip{position:absolute;bottom:0;left:0;right:0;height:200px;display:flex;gap:5px;align-items:flex-end;padding:0 1rem;}
+.photo-strip .ps-ph{flex:1;min-width:0;height:180px;overflow:hidden;border-radius:6px 6px 0 0;opacity:.65;transition:opacity .4s,transform .4s;}
+.photo-strip .ps-ph:hover{opacity:1;transform:translateY(-10px);}
+.photo-strip .ps-ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.65);}
+
+/* ── SECTIONS ── */
+.section{position:relative;z-index:1;padding:6rem 2rem;max-width:780px;margin:0 auto;}
+.section.wide{max-width:1020px;}
+.section-label{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.section-label::before{content:'';display:block;width:30px;height:1px;background:var(--gold);}
+
+/* ── LETTER ── */
+.letter-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:300;line-height:1.2;margin-bottom:2.5rem;color:var(--dark);}
+.letter-title em{font-style:italic;color:var(--gold);}
+.letter-body{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.2vw,1.28rem);line-height:2.1;color:#3a2c20;font-weight:300;}
+.letter-body p{margin-bottom:1.8rem;}
+.letter-body em{font-style:italic;color:var(--gold);}
+.letter-body strong{font-weight:500;color:var(--dark);}
+.pullquote{border-left:2px solid var(--gold);padding:1.5rem 2rem;margin:3rem 0;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3.5vw,2rem);font-style:italic;color:var(--dark);line-height:1.6;background:rgba(181,149,106,.04);border-radius:0 8px 8px 0;}
+
+/* FLOATING PHOTO */
+.photo-float{float:right;width:min(240px,38vw);margin:0 0 2rem 2.5rem;border-radius:6px;overflow:hidden;box-shadow:0 8px 40px rgba(60,30,10,.12);}
+.photo-float img{width:100%;display:block;filter:saturate(.72);}
+.photo-float figcaption{background:var(--dark);color:var(--blush);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem .8rem;text-align:center;}
+.clearfix::after{content:'';display:table;clear:both;}
+
+/* ── PHOTO MOSAIC ── */
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:200px 200px;gap:6px;margin:3rem 0;}
+.mem-grid .mg{overflow:hidden;border-radius:4px;position:relative;background:#1a1410;}
+.mem-grid .mg img{width:100%;height:100%;object-fit:cover;filter:saturate(.65) brightness(.95);transition:all .5s;display:block;}
+.mem-grid .mg:hover img{filter:saturate(1) brightness(1.03);transform:scale(1.04);}
+.mem-grid .mg.tall{grid-row:span 2;}
+.mem-grid .mg.wide{grid-column:span 2;}
+.mg-label{position:absolute;bottom:0;left:0;right:0;padding:.6rem .8rem;background:linear-gradient(transparent,rgba(20,10,5,.5));color:rgba(255,240,220,.7);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;opacity:0;transition:opacity .3s;}
+.mem-grid .mg:hover .mg-label{opacity:1;}
+
+/* ── VIDEO SECTION ── */
+.video-section{position:relative;z-index:1;padding:5rem 2rem;background:linear-gradient(180deg,var(--cream),#ede0d4 40%,var(--cream));}
+.video-section-inner{max-width:1020px;margin:0 auto;}
+.video-section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:300;font-style:italic;color:var(--dark);text-align:center;margin-bottom:.4rem;}
+.video-section-sub{text-align:center;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:3rem;}
+
+/* VIDEO GRID ROWS */
+.vrow{display:grid;gap:6px;margin-bottom:6px;}
+.vrow.c4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.vrow.c3{grid-template-columns:1fr 1fr 1fr;}
+.vrow.c3m{grid-template-columns:1fr 2fr 1fr;}
+.vrow.c2{grid-template-columns:1fr 1fr;}
+
+/* INDIVIDUAL VIDEO CELL */
+.vm{position:relative;overflow:hidden;border-radius:6px;background:#0f0a07;cursor:pointer;}
+.vm.portrait{aspect-ratio:9/16;}
+.vm.square{aspect-ratio:1/1;}
+.vm.landscape{aspect-ratio:16/9;}
+.vm video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.65) brightness(.9);transition:filter .5s;}
+.vm.playing video{filter:saturate(1) brightness(1);}
+.vm-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .3s;}
+.vm.playing .vm-overlay{opacity:0;pointer-events:none;}
+.vm-play{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,240,220,.55);display:flex;align-items:center;justify-content:center;transition:transform .3s,border-color .3s;background:rgba(20,10,5,.25);}
+.vm:hover .vm-play{transform:scale(1.15);border-color:rgba(181,149,106,.9);}
+.vm-play svg{fill:rgba(255,240,220,.85);margin-left:3px;}
+.vm-caption{position:absolute;bottom:0;left:0;right:0;padding:.55rem .75rem;background:linear-gradient(transparent,rgba(10,5,2,.6));color:rgba(255,240,220,.6);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .3s;}
+.vm:hover .vm-caption,.vm.playing .vm-caption{opacity:1;}
+
+/* ── STICKY NOTES ── */
+.sticky-section{padding:4rem 2rem;display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;background:linear-gradient(180deg,var(--cream),#f0e5d8 50%,var(--cream));position:relative;z-index:1;}
+.sticky{width:200px;background:#fefbf3;border:1px solid rgba(181,149,106,.2);border-radius:2px;padding:1.2rem;box-shadow:2px 4px 20px rgba(80,40,10,.08);transform:rotate(var(--rot));transition:transform .3s,box-shadow .3s;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.7;color:#4a3525;}
+.sticky:hover{transform:rotate(0deg) scale(1.04);box-shadow:4px 8px 30px rgba(80,40,10,.14);}
+.sticky .sticky-num{font-family:'Inter',sans-serif;font-style:normal;font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+
+/* ── LOVE METER ── */
+.love-meter{text-align:center;padding:5rem 2rem;position:relative;z-index:1;}
+.love-meter-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-style:italic;color:var(--dark);margin-bottom:2.5rem;}
+.meters{display:flex;flex-direction:column;gap:1.2rem;max-width:460px;margin:0 auto;}
+.meter-row{display:flex;align-items:center;gap:1rem;}
+.meter-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);min-width:165px;text-align:right;}
+.meter-bar{flex:1;height:2px;background:rgba(181,149,106,.15);border-radius:1px;overflow:hidden;}
+.meter-fill{height:100%;background:linear-gradient(to right,#c9a87c,#e8c4b0);border-radius:1px;width:0;transition:width 1.6s ease;}
+.meter-val{font-family:'Cormorant Garamond',serif;font-size:.85rem;color:var(--gold);min-width:60px;text-align:left;}
+
+/* ── PROPOSAL ── */
+.proposal-section{min-height:80vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:5rem 2rem;background:var(--dark);position:relative;overflow:hidden;z-index:1;}
+.proposal-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(181,149,106,.07),transparent);}
+.prop-eyebrow{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(181,149,106,.45);margin-bottom:2rem;}
+.prop-question{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,6rem);font-weight:300;font-style:italic;color:#f5ebe0;line-height:1.1;margin-bottom:1rem;}
+.prop-question span{color:var(--gold);}
+.prop-hint{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(181,149,106,.45);margin-bottom:3rem;}
+.prop-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.prop-btn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;padding:.75rem 2.5rem;border:1px solid rgba(181,149,106,.3);color:#c9a87c;background:none;border-radius:2px;cursor:pointer;letter-spacing:.05em;transition:all .35s;}
+.prop-btn:hover,.prop-btn.primary{background:rgba(181,149,106,.1);border-color:var(--gold);}
+
+/* ── YES SCREEN ── */
+.yes-screen{display:none;position:fixed;inset:0;z-index:200;background:var(--dark);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3rem;}
+.yes-screen.show{display:flex;animation:fadeInFull .8s ease forwards;}
+@keyframes fadeInFull{from{opacity:0}to{opacity:1}}
+.yes-big{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,14vw,9rem);font-weight:300;font-style:italic;color:var(--gold);line-height:1;margin-bottom:1.2rem;}
+.yes-msg{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,3vw,1.6rem);color:#a09080;line-height:2;max-width:480px;}
+.yes-msg em{color:#f0e8e0;}
+.yes-close{margin-top:2.5rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:rgba(181,149,106,.4);cursor:pointer;letter-spacing:.1em;border:none;background:none;transition:color .3s;}
+.yes-close:hover{color:var(--gold);}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--dark);padding:4rem 2rem;text-align:center;position:relative;z-index:1;}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,4rem);font-weight:300;font-style:italic;color:rgba(240,232,224,.1);letter-spacing:.05em;}
+.footer-note{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(181,149,106,.3);margin-top:1.5rem;}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.15s;} .d2{transition-delay:.3s;} .d3{transition-delay:.45s;}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:1.5rem;max-width:780px;margin:0 auto;padding:0 2rem;position:relative;z-index:1;}
+.divider-line{flex:1;height:1px;background:rgba(181,149,106,.15);}
+.divider-ornament{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(181,149,106,.35);white-space:nowrap;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .photo-float{float:none;width:100%;margin:0 0 1.5rem;}
+  .photo-strip{display:none;}
+  .mem-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px;}
+  .mem-grid .mg.tall{grid-row:span 1;}
+  .mem-grid .mg.wide{grid-column:span 2;}
+  .sticky{width:calc(50% - .75rem);}
+  .meter-label{min-width:110px;font-size:.85rem;}
+  .vrow.c4{grid-template-columns:1fr 1fr;}
+  .vrow.c3,.vrow.c3m{grid-template-columns:1fr 1fr;}
+  .vrow.c2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="petal-layer"></div>
+
+<!-- YES OVERLAY -->
+<div class="yes-screen" id="yesScreen">
+  <div class="yes-big">Forever.</div>
+  <div class="yes-msg">
+    You said yes —<br>
+    and I swear I will spend<br>
+    <em>every single day</em><br>
+    making sure you never regret it.<br><br>
+    I love you, Eman.<br>
+    <em>More than I'll ever be able to say.</em>
+  </div>
+  <button class="yes-close" onclick="document.getElementById('yesScreen').classList.remove('show')">
+    — close &amp; keep reading —
+  </button>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">a letter, written for you alone</div>
+  <h1 class="hero-name">E<span>m</span>an</h1>
+  <p class="hero-sub">my person. my favourite. my home.</p>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="photo-strip">
+    <div class="ps-ph"><img src="assets/images/p01.jpg" alt=""></div>
+    <div class="ps-ph"><img src="assets/images/p02.jpg" alt=""></div>
+    <div class="ps-ph"><img src="assets/images/p03.jpg" alt=""></div>
+    <div class="ps-ph"><img src="assets/images/p05.jpg" alt=""></div>
+    <div class="ps-ph"><img src="assets/images/p12.jpg" alt=""></div>
+    <div class="ps-ph"><img src="assets/images/p14.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- ══════════════════ LETTER PT 1 ══════════════════ -->
+<div class="section">
+  <div class="section-label reveal">the letter</div>
+  <div class="letter-title reveal d1">
+    Dear Eman,<br><em>where do I even begin?</em>
+  </div>
+  <div class="letter-body reveal d2 clearfix">
+    <figure class="photo-float">
+      <img src="assets/images/p02.jpg" alt="">
+      <figcaption>you, being everything</figcaption>
+    </figure>
+    <p>I've started writing this letter about eleven times. Eleven. Each time I'd get a few sentences in, read it back, and think — <em>no, that's not good enough. she deserves more than that.</em> And so I'd start again. This is the twelfth attempt, and I've decided this one is it, imperfections and all, because honestly you've taught me that the imperfect things are usually the most real.</p>
+    <p><strong>I didn't know what warmth felt like</strong> — not really — until I found you. I thought I did. I thought I had a pretty decent sense of what it meant to feel at ease with another person, to feel seen, to feel like the particular strange version of yourself that exists at 2am when the filters are down and you're just <em>you</em>. But then you happened, and I realised I'd just been rehearsing. You are the real thing.</p>
+    <div class="pullquote">"There is a version of me that only exists around you — lighter, more honest, more alive. You called it out of me without even trying."</div>
+    <p>I think about the little things more than the big ones. Not the grand moments — though those matter too — but the texture of ordinary days with you. The way you say something quietly and it lands harder than anything said loudly. The way you look when you're thinking and don't realise I'm watching. The way you laugh at your own jokes half a second before the punchline. These are the things I catalogue, <em>the things I'm keeping.</em></p>
+    <p>I want to tell you, clearly, because I think you sometimes forget: <strong>you are extraordinary.</strong> Not in a way that requires a spotlight — in a way that's quieter and rarer than that. You are kind in the moments when nobody would notice if you weren't. You are curious in a way that makes everything you touch more interesting. You are beautiful in a way that has nothing to do with how you look in any particular photograph — though for the record, you look devastating in every photograph — and everything to do with the way you exist in a room, the way your presence just <em>settles</em> things.</p>
+  </div>
+</div>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ PHOTO GRID 1 ══════════════════ -->
+<div class="section wide">
+  <div class="section-label reveal">moments i've saved</div>
+  <div class="mem-grid reveal d1">
+    <div class="mg tall"><img src="assets/images/p03.jpg" alt=""><div class="mg-label">you</div></div>
+    <div class="mg"><img src="assets/images/p11.jpg" alt=""><div class="mg-label">a quiet day</div></div>
+    <div class="mg"><img src="assets/images/p08.jpg" alt=""><div class="mg-label">your eyes</div></div>
+    <div class="mg wide"><img src="assets/images/p09.jpg" alt=""><div class="mg-label">still my favourite</div></div>
+    <div class="mg"><img src="assets/images/p07.jpg" alt=""><div class="mg-label">effortless</div></div>
+  </div>
+</div>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ LETTER PT 2 ══════════════════ -->
+<div class="section">
+  <div class="section-label reveal">continued</div>
+  <div class="letter-body reveal clearfix">
+    <figure class="photo-float">
+      <img src="assets/images/p06.jpg" alt="">
+      <figcaption>her, always</figcaption>
+    </figure>
+    <p>Do you know what I love most? — and I mean the thing above everything else, the one I keep returning to — it's the way you make me want to be <em>better.</em> Not because you demand it. You never demand anything. But just being near you, caring about you, wanting to be worthy of the way you look at me — it quietly rearranges my priorities. You are the standard I hold myself to. <strong>You are the reason I try.</strong></p>
+    <p>I know you have days where you feel like you're not enough. I've seen it, even when you don't say a word — something goes a little quiet behind your eyes and I want so badly to reach in and fix it. I need you to know, on those days especially, that I am looking at you and seeing <em>more than enough.</em> I am looking at you and seeing everything. Every single version of you — the bright one, the quiet one, the tired one, the silly one, the one who thinks too much at midnight — I want all of them. I choose all of them, every day.</p>
+    <div class="pullquote">"You don't have to earn my love, Eman. You already have it. All of it. You've had it for a long time."</div>
+    <p>There's something I've never said quite right: <strong>being loved by you feels like coming home.</strong> Like that specific feeling of warmth when you step inside somewhere safe and everything in your body just unclenches. That's what you do to me. Without even trying, you are the place I most want to be. And I think that's the most honest thing I've ever said.</p>
+    <p>I think about our future and it doesn't scare me the way futures usually do. It excites me. I want to know every version of you that's still coming. The one who figures out exactly what she wants. The one who gets it. The one who calls me at strange hours because something funny happened and I'm the first person she thought of. <em>I want to be that person — the first person you think of — forever.</em></p>
+    <p>You turned another year older today. And I need you to know: every year of yours is a year I'm grateful existed. Every version of you that came before the one I know helped shape the person who found me, and I am so grateful to all of them. Happy birthday, Eman. <strong>You deserve every good thing. You deserve softness and joy and rest and laughter and love — so much love — and I intend to spend as long as you'll let me making sure you have it.</strong></p>
+    <p>I love you. Quietly. Loudly. On easy days and hard ones. When you're laughing and when you're not. With everything I have. <em>Always.</em></p>
+    <p style="margin-top:2.5rem;font-style:italic;color:var(--gold);">— yours, completely.</p>
+  </div>
+</div>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ VIDEOS ══════════════════ -->
+<section class="video-section">
+  <div class="video-section-inner">
+    <div class="section-label reveal" style="justify-content:center;">you, in motion</div>
+    <div class="video-section-title reveal d1">little clips of you<br><em>I'll never stop watching</em></div>
+    <div class="video-section-sub reveal d2">hover to play &nbsp;·&nbsp; each one a memory</div>
+
+    <!-- Row 1 — 4 portrait cells -->
+    <div class="vrow c4 reveal d1">
+      <div class="vm portrait">
+        <video src="assets/videos/v01.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">you</div>
+      </div>
+      <div class="vm portrait">
+        <video src="assets/videos/v02.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">effortless</div>
+      </div>
+      <div class="vm portrait">
+        <video src="assets/videos/v03.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">radiant</div>
+      </div>
+      <div class="vm portrait">
+        <video src="assets/videos/v04.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">golden</div>
+      </div>
+    </div>
+
+    <!-- Row 2 — 3 cells, middle wider -->
+    <div class="vrow c3m reveal d2">
+      <div class="vm square">
+        <video src="assets/videos/v05.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">soft</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v06.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">my favourite</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v07.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">warm</div>
+      </div>
+    </div>
+
+    <!-- Row 3 — 4 cells -->
+    <div class="vrow c4 reveal d3">
+      <div class="vm square">
+        <video src="assets/videos/v08.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">unfiltered</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v09.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">light</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v10.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">real</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v11.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">always</div>
+      </div>
+    </div>
+
+    <!-- Row 4 — 3 cells -->
+    <div class="vrow c3 reveal">
+      <div class="vm square">
+        <video src="assets/videos/v12.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">stunning</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v13.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">mine</div>
+      </div>
+      <div class="vm square">
+        <video src="assets/videos/v14.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">a memory</div>
+      </div>
+    </div>
+
+    <!-- Row 5 — 2 landscape cells full width -->
+    <div class="vrow c2 reveal" style="margin-top:6px;">
+      <div class="vm landscape">
+        <video src="assets/videos/v15.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">a day i'll remember</div>
+      </div>
+      <div class="vm landscape">
+        <video src="assets/videos/v16.mp4" loop muted playsinline preload="none"></video>
+        <div class="vm-overlay"><div class="vm-play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z"/></svg></div></div>
+        <div class="vm-caption">and this one</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ STICKY NOTES ══════════════════ -->
+<div class="section" style="text-align:center;padding-bottom:2rem;">
+  <div class="section-label reveal" style="justify-content:center;">little things i love about you</div>
+  <div class="letter-title reveal d1" style="font-size:clamp(1.8rem,5vw,2.8rem);">a few reasons, <em>among infinite</em></div>
+</div>
+<div class="sticky-section">
+  <div class="sticky reveal" style="--rot:-2.5deg;"><div class="sticky-num">01</div>The way you laugh before the joke is even finished — and somehow that makes the joke funnier.</div>
+  <div class="sticky reveal d1" style="--rot:1.8deg;"><div class="sticky-num">02</div>How you look when you're completely lost in thought. I could watch it for hours.</div>
+  <div class="sticky reveal d2" style="--rot:-1.2deg;"><div class="sticky-num">03</div>The voice you use when you're pretending you're not bothered but you absolutely are.</div>
+  <div class="sticky reveal" style="--rot:2.2deg;"><div class="sticky-num">04</div>That you're braver than you think you are. I see it even when you don't.</div>
+  <div class="sticky reveal d1" style="--rot:-1.8deg;"><div class="sticky-num">05</div>The way you make ordinary conversations feel like the most interesting ones I've ever had.</div>
+  <div class="sticky reveal d2" style="--rot:1.3deg;"><div class="sticky-num">06</div>How you care about things deeply, even when it's easier not to.</div>
+  <div class="sticky reveal" style="--rot:-2deg;"><div class="sticky-num">07</div>Your eyes. Always your eyes. Something lives in them I haven't found words for yet.</div>
+  <div class="sticky reveal d1" style="--rot:2.8deg;"><div class="sticky-num">08</div>The fact that you exist, and somehow ended up in my life. Wild. Lucky. Mine.</div>
+</div>
+
+<div class="divider reveal" style="margin-top:3rem;"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ LOVE METER ══════════════════ -->
+<div class="love-meter">
+  <div class="love-meter-title reveal">on a scale of 1 to <em>always</em></div>
+  <div class="meters reveal d1">
+    <div class="meter-row"><div class="meter-label">how much I miss you</div><div class="meter-bar"><div class="meter-fill" data-w="99"></div></div><div class="meter-val">constantly</div></div>
+    <div class="meter-row"><div class="meter-label">how proud I am of you</div><div class="meter-bar"><div class="meter-fill" data-w="100"></div></div><div class="meter-val">immeasurably</div></div>
+    <div class="meter-row"><div class="meter-label">how beautiful you are</div><div class="meter-bar"><div class="meter-fill" data-w="100"></div></div><div class="meter-val">devastatingly</div></div>
+    <div class="meter-row"><div class="meter-label">how much I love you</div><div class="meter-bar"><div class="meter-fill" data-w="100"></div></div><div class="meter-val">infinitely</div></div>
+    <div class="meter-row"><div class="meter-label">times I think of you daily</div><div class="meter-bar"><div class="meter-fill" data-w="97"></div></div><div class="meter-val">always</div></div>
+  </div>
+</div>
+
+<div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">◇ &nbsp; ◇ &nbsp; ◇</div><div class="divider-line"></div></div>
+
+<!-- ══════════════════ PHOTO GRID 2 ══════════════════ -->
+<div class="section wide">
+  <div class="section-label reveal">you, in photographs</div>
+  <div class="mem-grid reveal d1">
+    <div class="mg"><img src="assets/images/p05.jpg" alt=""><div class="mg-label">soft</div></div>
+    <div class="mg wide"><img src="assets/images/p10.jpg" alt=""><div class="mg-label">radiant</div></div>
+    <div class="mg"><img src="assets/images/p04.jpg" alt=""><div class="mg-label">effortless</div></div>
+    <div class="mg tall"><img src="assets/images/p13.jpg" alt=""><div class="mg-label">her</div></div>
+    <div class="mg"><img src="assets/images/p01.jpg" alt=""><div class="mg-label">favourite view</div></div>
+    <div class="mg"><img src="assets/images/p12.jpg" alt=""><div class="mg-label">always</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════ PROPOSAL ══════════════════ -->
+<section class="proposal-section">
+  <div class="prop-eyebrow reveal">a question, with every ounce of me</div>
+  <div class="prop-question reveal d1">Will you<br>marry <span>me?</span></div>
+  <div class="prop-hint reveal d2">(I already know what I'm hoping for.)</div>
+  <div class="prop-btns reveal d3">
+    <button class="prop-btn primary" onclick="document.getElementById('yesScreen').classList.add('show')">Yes — always yes</button>
+    <button class="prop-btn" onclick="document.getElementById('yesScreen').classList.add('show')">Absolutely, irrevocably yes</button>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="site-footer">
+  <div class="footer-name">Eman</div>
+  <div class="footer-note">Happy Birthday &nbsp;·&nbsp; I love you so much &nbsp;·&nbsp; Always</div>
+</footer>
+
+<script>
+// ── Petals
+const layer = document.getElementById('petal-layer');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 14) + 's';
+  p.style.transform = `scale(${0.5 + Math.random() * 1.2})`;
+  p.style.opacity = 0.25 + Math.random() * 0.5;
+  layer.appendChild(p);
+}
+
+// ── Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── Love meter animation
+const mObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.meter-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+      mObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const metersEl = document.querySelector('.meters');
+if (metersEl) mObs.observe(metersEl);
+
+// ── Video hover-to-play
+document.querySelectorAll('.vm').forEach(vm => {
+  const vid = vm.querySelector('video');
+  if (!vid) return;
+
+  function playVid() {
+    vid.play().catch(() => {});
+    vm.classList.add('playing');
+  }
+  function pauseVid() {
+    vid.pause();
+    vid.currentTime = 0;
+    vm.classList.remove('playing');
+  }
+
+  // Desktop hover
+  vm.addEventListener('mouseenter', playVid);
+  vm.addEventListener('mouseleave', pauseVid);
+
+  // Mobile tap toggle
+  vm.addEventListener('click', () => {
+    if (vm.classList.contains('playing')) pauseVid();
+    else playVid();
+  });
+});
+</script>
+</body>
+</html>
